@@ -22,6 +22,13 @@ import { AuthModule } from './auth/auth.module';
       database: String(process.env.POSTGRES_DB),
       autoLoadEntities: true,
       synchronize: true,
+      ssl: process.env.POSTGRES_SSL === 'true',
+      extra: {
+        ssl:
+          process.env.POSTGRES_SSL === 'true'
+            ? { rejectUnauthorized: false }
+            : null,
+      },
     }),
     SeriesModule,
     EpisodiosModule,
